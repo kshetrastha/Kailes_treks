@@ -35,7 +35,12 @@ public sealed class IdentitySeeder(
         if (!res.Succeeded)
             throw new InvalidOperationException($"Failed creating role '{roleName}': {string.Join("; ", res.Errors.Select(e => e.Description))}");
     }
-
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="ct"></param>
+    /// <returns></returns>
+    /// <exception cref="InvalidOperationException"></exception>
     private async Task EnsureAdminAsync(CancellationToken ct)
     {
         const string adminEmail = "admin@local";
