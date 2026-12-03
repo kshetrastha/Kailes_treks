@@ -83,6 +83,8 @@ public static class DependencyInjection
         services.AddScoped<ICategoryService, CategoryService>();
         services.AddScoped<IDifficultyLevelService, DifficultyLevelService>();
         services.AddScoped<IdentitySeeder>();
+        services.Configure<SeedDataOptions>(config.GetSection(SeedDataOptions.SectionName));
+        services.AddScoped<SiteContentSeeder>();
 
         return services;
     }

@@ -1,3 +1,9 @@
+@using Microsoft.Extensions.Options
+@using TravelCleanArch.Web.Options
+@inject IOptions<SiteInfoOptions> siteInfoOptions
+@{
+    var site = siteInfoOptions.Value;
+}
 @{
     ViewData["Title"] = "Contact Us";
 }
@@ -38,8 +44,14 @@
                         </div>
                         <h5 class="contact-title mb-15">Call Us On</h5>
                         <div class="contact-content">
-                            <a href="tel:9851210987">+977 9851210987</a>
-                            <a href="tel:9851008008">+977 9851008008</a>
+                            @foreach (var mobile in site.Mobiles)
+                            {
+                                <a href="@SiteInfoOptions.TelHref(mobile.Number)">@mobile.Number@(string.IsNullOrWhiteSpace(mobile.Name) ? "" : $" ({mobile.Name})")</a>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(site.Landline))
+                            {
+                                <a href="@SiteInfoOptions.TelHref(site.Landline)">@site.Landline</a>
+                            }
                         </div>
                     </div>
                 </div>
@@ -50,8 +62,7 @@
                         </div>
                         <h5 class="contact-title mb-15">Email Us</h5>
                         <div class="contact-content">
-                            <a href="mailto:support@@visitkailashtreks.com">support@@visitkailashtreks.com</a>
-                            <a href="mailto:visitkailashtreks@@gmail.com">visitkailashtreks@@gmail.com</a>
+                            <a href="mailto:@site.InquiryEmail">@site.InquiryEmail</a>
                         </div>
                     </div>
                 </div>
@@ -62,7 +73,7 @@
                         </div>
                         <h5 class="contact-title mb-15">Our Location</h5>
                         <div class="contact-content">
-                            <a href="#">Visit Kailash Treks Pvt. Ltd.<br>Kathmandu, Nepal</a>
+                            <a href="#">@site.CompanyName<br>@site.Address</a>
                         </div>
                     </div>
                 </div>
@@ -79,11 +90,10 @@
                     </p>
                     <p class="mb-10"><strong>Follow Us here:</strong></p>
                     <div class="social-icons d-flex gap-10">
-                        <a href="#" aria-label="Facebook"><i class="icon-facebook"></i></a>
-                        <a href="#" aria-label="Twitter"><i class="icon-twitter-x"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="icon-instagram"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="icon-linkedin"></i></a>
-                        <a href="#" aria-label="YouTube"><i class="icon-youtube"></i></a>
+                        @if (!string.IsNullOrWhiteSpace(site.FacebookUrl)) { <a href="@site.FacebookUrl" target="_blank" rel="noopener" aria-label="Facebook"><i class="icon-facebook"></i></a> }
+                        @if (!string.IsNullOrWhiteSpace(site.TwitterUrl)) { <a href="@site.TwitterUrl" target="_blank" rel="noopener" aria-label="Twitter"><i class="icon-twitter-x"></i></a> }
+                        @if (!string.IsNullOrWhiteSpace(site.InstagramUrl)) { <a href="@site.InstagramUrl" target="_blank" rel="noopener" aria-label="Instagram"><i class="icon-instagram"></i></a> }
+                        @if (!string.IsNullOrWhiteSpace(site.YouTubeUrl)) { <a href="@site.YouTubeUrl" target="_blank" rel="noopener" aria-label="YouTube"><i class="icon-youtube"></i></a> }
                     </div>
                 </div>
                 <div class="col-lg-6">

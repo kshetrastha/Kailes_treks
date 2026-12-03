@@ -503,12 +503,17 @@
 <script>
 (function () {
     // ── Flatpickr date pickers ────────────────────────────────────────────
+    // If the date-picker library fails to load, fall back to native date inputs so the
+    // rest of the form (package selection, price summary) keeps working.
+    const datePicker = typeof window.flatpickr === 'function'
+        ? window.flatpickr
+        : (selector) => { const el = document.querySelector(selector); if (el) { el.type = 'date'; el.readOnly = false; } };
     const baseOpts = { dateFormat: 'Y-m-d', allowInput: false, disableMobile: false };
-    flatpickr('#arrivalDate',   { ...baseOpts, minDate: 'today' });
-    flatpickr('#departureDate', { ...baseOpts, minDate: 'today' });
-    flatpickr('#dateOfBirth',   { ...baseOpts, maxDate: new Date(new Date().setFullYear(new Date().getFullYear() - 10)) });
-    flatpickr('#dateOfIssue',   baseOpts);
-    flatpickr('#expiryDate',    { ...baseOpts, minDate: 'today' });
+    datePicker('#arrivalDate',   { ...baseOpts, minDate: 'today' });
+    datePicker('#departureDate', { ...baseOpts, minDate: 'today' });
+    datePicker('#dateOfBirth',   { ...baseOpts, maxDate: new Date(new Date().setFullYear(new Date().getFullYear() - 10)) });
+    datePicker('#dateOfIssue',   baseOpts);
+    datePicker('#expiryDate',    { ...baseOpts, minDate: 'today' });
 
     // ── Package & month selection ─────────────────────────────────────────
     let selectedPrice = 0, bkQty = 1;
@@ -524,7 +529,7 @@
             selectedPrice = parseFloat(this.dataset.price);
             document.getElementById('summaryPackageName').textContent = this.dataset.packageName;
             document.getElementById('summaryMonth').textContent       = monthNames[month];
-            document.getElementById('summaryPrice').textContent       = fmt(selectedPrice) + ' / person';
+            document.getElementById('summaryPrice').textContent       = selectedPrice > 0 ? fmt(selectedPrice) + ' / person' : 'On request';
             updateTotal();
         });
     });
@@ -538,7 +543,13 @@
     window.bkChangeQty = bkChangeQty;
 
     function updateTotal() {
-        if (!selectedPrice) return;
+        if (!selectedPrice) {
+            // Packages without a published price (e.g. "Yatra cost: to be provided").
+            document.getElementById('bkPriceLabel').textContent = 'Price on request - our team will confirm the Yatra cost';
+            document.getElementById('bkSubtotal').textContent   = 'On request';
+            document.getElementById('bkTotalFinal').textContent = 'On request';
+            return;
+        }
         const total = selectedPrice * bkQty;
         document.getElementById('bkPriceLabel').textContent = fmt(selectedPrice) + ' × ' + bkQty + ' person(s)';
         document.getElementById('bkSubtotal').textContent   = fmt(total);

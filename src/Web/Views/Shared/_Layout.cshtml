@@ -1,8 +1,12 @@
 ﻿@using TravelCleanArch.Application.Abstractions.Persistence
+@using Microsoft.Extensions.Options
+@using TravelCleanArch.Web.Options
 @inject IUnitOfWork unitOfWork
+@inject IOptions<SiteInfoOptions> siteInfoOptions
 @{
     var nav = await unitOfWork.TrekkingService.GetPublicTrekkingHierarchyAsync(default);
     var navs = await unitOfWork.TrekkingService.GetPublicTrekkingHierarchyAsync(default);
+    var site = siteInfoOptions.Value;
 }
 <!DOCTYPE html>
 <html class="no-js" lang="en">
@@ -350,10 +354,10 @@
                                     <div class="d-flex flex-wrap align-items-center gap--5">
                                         <span class="b6">Follow Us:</span>
                                         <div class="theme-social">
-                                            <a href="#"><i class="icon-facebook"></i></a>
-                                            <a href="#"><i class="icon-twitter-x"></i></a>
-                                            <a href="#"><i class="icon-linkedin"></i></a>
-                                            <a href="#"><i class="icon-youtube"></i></a>
+                                            @if (!string.IsNullOrWhiteSpace(site.FacebookUrl)) { <a href="@site.FacebookUrl" target="_blank" rel="noopener" aria-label="Facebook"><i class="icon-facebook"></i></a> }
+                                            @if (!string.IsNullOrWhiteSpace(site.TwitterUrl)) { <a href="@site.TwitterUrl" target="_blank" rel="noopener" aria-label="Twitter"><i class="icon-twitter-x"></i></a> }
+                                            @if (!string.IsNullOrWhiteSpace(site.InstagramUrl)) { <a href="@site.InstagramUrl" target="_blank" rel="noopener" aria-label="Instagram"><i class="icon-instagram"></i></a> }
+                                            @if (!string.IsNullOrWhiteSpace(site.YouTubeUrl)) { <a href="@site.YouTubeUrl" target="_blank" rel="noopener" aria-label="YouTube"><i class="icon-youtube"></i></a> }
                                         </div>
                                     </div>
                                 </div>
@@ -401,7 +405,14 @@
                                             <span class="footer-widget-list-text-top">
                                                 Call Us
                                             </span>
-                                            <a href="tel:+00123456889">+977 1 5912501</a>
+                                            @if (!string.IsNullOrWhiteSpace(site.Landline))
+                                            {
+                                                <a href="@SiteInfoOptions.TelHref(site.Landline)">@site.Landline</a><br />
+                                            }
+                                            @foreach (var mobile in site.Mobiles.Take(2))
+                                            {
+                                                <a href="@SiteInfoOptions.TelHref(mobile.Number)">@mobile.Number</a><br />
+                                            }
                                         </span>
                                     </li>
                                     <li class="footer-widget-list-single-item">
@@ -410,7 +421,7 @@
                                             <span class="footer-widget-list-text-top">
                                                 Email Us
                                             </span>
-                                            <a href="mailto:visitkailashtreks@gmail.com">visitkailashtreks@gmail.com</a>
+                                            <a href="mailto:@site.InquiryEmail">@site.InquiryEmail</a>
                                         </span>
                                     </li>
                                     <li class="footer-widget-list-single-item">
@@ -419,7 +430,7 @@
                                             <span class="footer-widget-list-text-top">
                                                 Our office
                                             </span>
-                                            <a href="/contact">Kathmandu, Nepal</a>
+                                            <a href="/contact">@site.Address</a>
                                         </span>
                                     </li>
                                 </ul>
@@ -456,10 +467,13 @@
     </div>
     <!-- Backtotop end -->
     <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/9779850000000" class="whatsapp-float" target="_blank">
-        <i class="fa-brands fa-whatsapp"></i>
-        <span class="whatsapp-text">+977-9851008008 <br> +977-9851210987</span>
-    </a>
+    @if (!string.IsNullOrWhiteSpace(site.WhatsAppNumber))
+    {
+        <a href="@site.WhatsAppHref" class="whatsapp-float" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span class="whatsapp-text">@Html.Raw(string.Join(" <br> ", site.Mobiles.Take(2).Select(m => System.Net.WebUtility.HtmlEncode(m.Number))))</span>
+        </a>
+    }
 
     <!-- JS here -->
     <script src="~/cusassests/js/vendor/jquery-3.7.1.min.js"></script>

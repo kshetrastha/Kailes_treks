@@ -19,6 +19,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Static site content imported at start-up when SeedData:Enabled is true. -->
+    <Content Update="SeedData\**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Include="wwwroot\assets\img\.DS_Store" />
     <None Include="wwwroot\assets\img\partners\.DS_Store" />
   </ItemGroup>
