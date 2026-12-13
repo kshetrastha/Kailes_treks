@@ -1,6 +1,5 @@
 using TravelCleanArch.Web.Options;
 using TravelCleanArch.Web.Security;
-using TravelCleanArch.Application;
 using TravelCleanArch.Application.Abstractions.Security;
 using TravelCleanArch.Domain.Constants;
 using TravelCleanArch.Infrastructure;
@@ -12,7 +11,6 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 builder.Services.AddHttpContextAccessor();
 
-builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddScoped<ICurrentUser, CurrentUser>();

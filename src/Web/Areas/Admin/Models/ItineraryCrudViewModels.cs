@@ -14,15 +14,6 @@ public sealed class ItineraryRowInput
     public int SortOrder { get; set; }
 }
 
-public sealed class ItineraryBulkFormViewModel
-{
-    [Required]
-    public int ExpeditionId { get; set; }
-
-    public List<SelectListItem> ExpeditionOptions { get; set; } = [];
-    public List<ItineraryRowInput> Rows { get; set; } = [new()];
-}
-
 public sealed class ItineraryDayRowInput
 {
     public int Id { get; set; }
@@ -40,13 +31,4 @@ public sealed class ItineraryDayRowInput
 
     [StringLength(120)]
     public string? AccommodationType { get; set; }
-}
-
-public sealed class ItineraryDayBulkFormViewModel
-{
-    [Required]
-    public int ItineraryId { get; set; }
-
-    public List<SelectListItem> ItineraryOptions { get; set; } = [];
-    public List<ItineraryDayRowInput> Rows { get; set; } = [new()];
 }

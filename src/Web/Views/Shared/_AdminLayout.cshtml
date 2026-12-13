@@ -404,16 +404,6 @@
                                         class="sidebar-link"><i class="mdi mdi-view-list"></i><span class="hide-menu"> Service Types</span></a> </li>
                                 <li class="sidebar-item"> <a href="/admin/service-regions"
                                         class="sidebar-link"><i class="mdi mdi-map-marker-radius"></i><span class="hide-menu"> Service Regions</span></a> </li>
-                                <li class="sidebar-item"> <a href="/admin/service-region/service-faqs"
-                                        class="sidebar-link"><i class="mdi mdi-comment-question-outline"></i><span class="hide-menu"> Service FAQs</span></a> </li>
-                                <li class="sidebar-item"> <a href="/admin/categories"
-                                        class="sidebar-link"><i class="mdi mdi-shape-outline"></i><span class="hide-menu"> Categories</span></a> </li>
-                                <li class="sidebar-item"> <a href="/admin/difficulty-levels"
-                                        class="sidebar-link"><i class="mdi mdi-chart-bubble"></i><span class="hide-menu"> Difficulty Levels</span></a> </li>
-                                <li class="sidebar-item"> <a href="/admin/packages"
-                                        class="sidebar-link"><i class="mdi mdi-briefcase-outline"></i><span class="hide-menu"> Packages</span></a> </li>
-                                <li class="sidebar-item"> <a href="/admin/accomodations"
-                                        class="sidebar-link"><i class="mdi mdi-home-city-outline"></i><span class="hide-menu"> Accomodations</span></a> </li>
                                   </ul>
                         </li>
                                 
@@ -423,19 +413,9 @@
                             <ul aria-expanded="false"
                                 class="collapse first-level">
                                 <li class="sidebar-item"> <a href="/admin/company/about-us"class="sidebar-link"><i class="mdi mdi-information-outline"></i><span class="hide-menu"> About Us</span></a> </li>
-                                <li class="sidebar-item"> <a href="/admin/company/why-with-us"
-                                        class="sidebar-link"> <i class="mdi mdi-format-align-left"></i><span class="hide-menu">Why With Us
-                                        </span></a> </li>
-                                <li class="sidebar-item"> <a href="/admin/company/who-we-are"class="sidebar-link"><i class="mdi mdi-format-align-right"></i><span class="hide-menu"> Who We Are</span></a> </li>
-                                <li class="sidebar-item"> <a href="/admin/company/awards"class="sidebar-link"><i class="mdi mdi-format-align-right"></i><span class="hide-menu"> Awards</span></a> </li>
                                 <li class="sidebar-item"> <a href="/admin/company/banners"class="sidebar-link"><i class="mdi mdi-image-multiple"></i><span class="hide-menu"> Banner</span></a> </li>
-                                <li class="sidebar-item"> <a href="/admin/company/patrons"class="sidebar-link"><i class="mdi mdi-format-align-right"></i><span class="hide-menu"> Patrons</span></a> </li>
-                                <li class="sidebar-item"> <a href="/admin/company/chairman-message"class="sidebar-link"><i class="mdi mdi-format-align-right"></i><span class="hide-menu"> Chairman Message</span></a> </li>
-                                <li class="sidebar-item"> <a href="/admin/company/team"class="sidebar-link"><i class="mdi mdi-format-align-right"></i><span class="hide-menu"> Team Profiles</span></a> </li>
-                                <li class="sidebar-item"> <a href="/admin/company/certificates-documents"class="sidebar-link"><i class="mdi mdi-format-align-right"></i><span class="hide-menu"> Certificates</span></a> </li>
                                 <li class="sidebar-item"> <a href="/admin/company/reviews"class="sidebar-link"><i class="mdi mdi-format-align-right"></i><span class="hide-menu"> Reviews</span></a> </li>
                                 <li class="sidebar-item"> <a href="/admin/company/blogs"class="sidebar-link"><i class="mdi mdi-format-align-right"></i><span class="hide-menu"> Our Blogs</span></a> </li>
-                                <li class="sidebar-item"> <a href="/admin/company/terms-and-conditions"class="sidebar-link"><i class="mdi mdi-format-align-right"></i><span class="hide-menu"> Terms & Conditions</span></a> </li>
                                 <li class="sidebar-item"> <a href="/admin/company/privacy-policy"class="sidebar-link"><i class="mdi mdi-shield-lock-outline"></i><span class="hide-menu"> Privacy Policy</span></a> </li>
                                 <li class="sidebar-item"> <a href="/admin/company/master-faqs"class="sidebar-link"><i class="mdi mdi-comment-question-outline"></i><span class="hide-menu"> Master FAQs</span></a> </li>
                                 <li class="sidebar-item"> <a href="/admin/newsletter-subscriptions"class="sidebar-link"><i class="mdi mdi-email-newsletter"></i><span class="hide-menu"> Newsletter Subscribers</span></a> </li>
@@ -483,23 +463,7 @@
                 var requestPath = ViewContext?.HttpContext?.Request?.Path.Value?.ToLowerInvariant() ?? string.Empty;
                 var breadcrumbSection = "Dashboard";
 
-                if (requestPath.Contains("/admin/expeditions"))
-                {
-                    breadcrumbSection = "Expeditions";
-                }
-                else if (requestPath.Contains("/admin/expedition-types"))
-                {
-                    breadcrumbSection = "Expedition Types";
-                }
-                else if (requestPath.Contains("/admin/itineraries"))
-                {
-                    breadcrumbSection = "Itineraries";
-                }
-                else if (requestPath.Contains("/admin/itinerary-days"))
-                {
-                    breadcrumbSection = "Itinerary Days";
-                }
-                else if (requestPath.Contains("/admin/trekking-types"))
+                if (requestPath.Contains("/admin/trekking-types"))
                 {
                     breadcrumbSection = "Trekking Types";
                 }
@@ -518,26 +482,6 @@
                 else if (requestPath.Contains("/admin/service-regions"))
                 {
                     breadcrumbSection = "Service Regions";
-                }
-                else if (requestPath.Contains("/admin/service-region/service-faqs"))
-                {
-                    breadcrumbSection = "Service FAQs";
-                }
-                else if (requestPath.Contains("/admin/categories"))
-                {
-                    breadcrumbSection = "Categories";
-                }
-                else if (requestPath.Contains("/admin/difficulty-levels"))
-                {
-                    breadcrumbSection = "Difficulty Levels";
-                }
-                else if (requestPath.Contains("/admin/packages"))
-                {
-                    breadcrumbSection = "Packages";
-                }
-                else if (requestPath.Contains("/admin/accomodations"))
-                {
-                    breadcrumbSection = "Accomodations";
                 }
                 else if (requestPath.Contains("/admin/company/banners"))
                 {
