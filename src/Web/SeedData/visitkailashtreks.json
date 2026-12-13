@@ -7932,8 +7932,8 @@
   "whoWeAre": {
     "hero": {
       "header": "You Dream, We Plan",
-      "title": "Namaste and welcome to Visit Kailash Treks!",
-      "description": "Visit Kailash Treks Nepal, a professional and trustworthy trekking company positioned as Nepal’s leading tour operator, and a team of highly experienced and professional tour experts offers exceptional service to tourist destinations in Nepal, Tibet, India, and Bhutan every year. we host many amazing lowland trekking experiences, exciting rafting trips, adventurous mountain treks, and especially Kailash Manasarovar tours and the Nepal pilgrimages Tours. Our unwavering commitment is to provide excellent service, ensure you the utmost comfort, Safety and create memorable holidays. We can assure you of our best service with all the knowledge and experience, and we provide the best guidance and support for travelers.",
+      "title": "",
+      "description": "Sacred Journeys to Kailash & the Himalayas.",
       "backgroundImage": "uploads/seed/home/home-section-photo.jpg"
     },
     "items": [
@@ -7984,18 +7984,18 @@
     }
   ],
   "banners": [
+    //{
+    //  "title": "You Dream, We Plan",
+    //  "subDescription": "You Dream, We Plan",
+    //  "description": "Mount Kailash is the ultimate sacred site for Hindu, Buddhist, Jain and Bon adherents.",
+    //  "images": [
+    //    "uploads/seed/packages/kailash-manasarovar-yatra-kerung/holy-mt-kailash-7-1.webp"
+    //  ]
+    //},
     {
-      "title": "Kailash Manasarovar Yatra 2027",
-      "subDescription": "Fixed departures via Nyalam and Lhasa, May to October 2027",
-      "description": "Mount Kailash is the ultimate sacred site for Hindu, Buddhist, Jain and Bon adherents.",
-      "images": [
-        "uploads/seed/packages/kailash-manasarovar-yatra-kerung/holy-mt-kailash-7-1.webp"
-      ]
-    },
-    {
-      "title": "You Dream, We Plan",
-      "subDescription": "Trekking, pilgrimage and nature tours in Nepal, Tibet, India and Bhutan",
-      "description": "Namaste and welcome to Visit Kailash Treks!",
+      "title": "Sacred Journeys to Kailash",
+      "subDescription": "You Dream, We Plan",
+      "description": " & the Himalayas.",
       "images": [
         "uploads/seed/packages/everest-basecamp-trek/everest-bc-2-1.webp"
       ]
