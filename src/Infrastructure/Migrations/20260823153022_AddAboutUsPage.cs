@@ -9,8 +9,6 @@ namespace TravelCleanArch.Infrastructure.Migrations
     /// <inheritdoc />
     public partial class AddAboutUsPage : Migration
     {
-        private static readonly DateTime SeededOnUtc = new(2026, 8, 23, 0, 0, 0, DateTimeKind.Utc);
-
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -73,25 +71,6 @@ namespace TravelCleanArch.Infrastructure.Migrations
                 name: "IX_AboutUsHighlights_AboutUsPageId",
                 table: "AboutUsHighlights",
                 column: "AboutUsPageId");
-
-            migrationBuilder.InsertData(
-                table: "AboutUsPages",
-                columns: new[] { "Id", "Subtitle", "Title", "Description", "BadgeText", "ContactPhone", "ButtonText", "ButtonUrl", "IsPublished", "CreatedAtUtc", "UpdatedAtUtc", "IsActive" },
-                values: new object[] { 1, @"About Our Company", @"Explore the Himalayas with Trusted Experts", @"Welcome to Visit Kailash Treks Nepal, a professional trekking and tour operator offering unforgettable adventures across Nepal, Tibet, India, and Bhutan. We specialize in organizing Kailash Manasarovar tours, Himalayan trekking, rafting adventures, and spiritual pilgrimage journeys. Our experienced team ensures every trip is safe, comfortable, and perfectly organized for travelers from around the world.", @"12+ Successful Years", @"+977-9851008008", @"Know More", @"/contact", true, SeededOnUtc, SeededOnUtc, true });
-
-            migrationBuilder.InsertData(
-                table: "AboutUsHighlights",
-                columns: new[] { "Id", "AboutUsPageId", "Text", "Ordering", "IsPublished", "CreatedAtUtc", "UpdatedAtUtc", "IsActive" },
-                values: new object[,]
-                {
-                    { 1, 1, @"Expert trekking guides and local travel specialists", 1, true, SeededOnUtc, SeededOnUtc, true },
-                    { 2, 1, @"Kailash Manasarovar and Himalayan pilgrimage tours", 2, true, SeededOnUtc, SeededOnUtc, true },
-                    { 3, 1, @"Safe, reliable, and well-planned travel experiences", 3, true, SeededOnUtc, SeededOnUtc, true }
-                });
-
-            // Explicit ids were used for the seed rows, so move the identity sequences past them.
-            migrationBuilder.Sql(@"ALTER TABLE ""AboutUsPages"" ALTER COLUMN ""Id"" RESTART WITH 2;");
-            migrationBuilder.Sql(@"ALTER TABLE ""AboutUsHighlights"" ALTER COLUMN ""Id"" RESTART WITH 4;");
         }
 
         /// <inheritdoc />

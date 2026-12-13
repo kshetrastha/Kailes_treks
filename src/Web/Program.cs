@@ -17,9 +17,6 @@ builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 
-// Static site content import (SeedData section in appsettings).
-builder.Services.PostConfigure<SeedDataOptions>(o => o.ContentRootPath ??= builder.Environment.ContentRootPath);
-
 // Company contact details (phones, email, WhatsApp, social links) used by the layout and contact page.
 builder.Services.Configure<SiteInfoOptions>(builder.Configuration.GetSection(SiteInfoOptions.SectionName));
 
@@ -43,9 +40,6 @@ using (var scope = app.Services.CreateScope())
 {
     var seeder = scope.ServiceProvider.GetRequiredService<IdentitySeeder>();
     await seeder.MigrateAndSeedAsync(CancellationToken.None);
-
-    var contentSeeder = scope.ServiceProvider.GetRequiredService<SiteContentSeeder>();
-    await contentSeeder.SeedAsync(CancellationToken.None);
 }
 
 app.UseHttpsRedirection();
